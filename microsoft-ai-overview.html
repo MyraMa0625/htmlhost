@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft Comprehensive AI Overview 2026</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #faf9f8; color: #201f1e; line-height: 1.6; font-size: 15px; }
+
+/* HERO */
+.hero { background: linear-gradient(135deg, #0078d4 0%, #005a9e 45%, #6b2fad 100%); color: #fff; padding: 56px 48px 44px; position: relative; overflow: hidden; }
+.hero-pattern { position: absolute; top:0; left:0; right:0; bottom:0; opacity: 0.05; background-image: radial-gradient(circle at 25% 25%, #fff 1px, transparent 1px), radial-gradient(circle at 75% 75%, #fff 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; }
+.badge { display: inline-block; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 4px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 18px; }
+.hero h1 { font-size: 40px; font-weight: 700; line-height: 1.15; margin-bottom: 14px; }
+.hero h1 span { color: #ffd800; }
+.hero-sub { font-size: 16px; opacity: 0.88; max-width: 680px; margin-bottom: 36px; }
+.hero-updated { position: absolute; top: 22px; right: 48px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.28); border-radius: 20px; padding: 5px 14px; font-size: 12px; color: rgba(255,255,255,0.88); }
+.kpi-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.kpi { background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 14px 22px; min-width: 140px; }
+.kpi .v { font-size: 30px; font-weight: 800; color: #ffd800; }
+.kpi .l { font-size: 12px; opacity: 0.82; margin-top: 2px; }
+
+/* NAV */
+.topnav { background: #fff; border-bottom: 1px solid #edebe9; padding: 0 48px; display: flex; gap: 0; overflow-x: auto; position: sticky; top: 0; z-index: 200; box-shadow: 0 1px 6px rgba(0,0,0,0.07); }
+.topnav a { display: block; padding: 15px 18px; font-size: 13px; font-weight: 600; color: #605e5c; text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.topnav a:hover { color: #0078d4; border-bottom-color: #0078d4; }
+
+/* LAYOUT */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 48px 80px; }
+.sec { margin-top: 56px; }
+.sec-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
+.sec-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.sec-head h2 { font-size: 25px; font-weight: 700; margin-bottom: 5px; }
+.sec-head p { font-size: 14px; color: #605e5c; max-width: 680px; }
+
+/* GRIDS */
+.g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; }
+.g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+.g4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+.g6 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+.mb { margin-bottom: 22px; }
+
+/* CARD */
+.card { background: #fff; border: 1px solid #edebe9; border-radius: 12px; padding: 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.07); transition: box-shadow 0.2s, transform 0.2s; }
+.card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.12); transform: translateY(-2px); }
+.ch { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; }
+.ci { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.card h3 { font-size: 15px; font-weight: 700; }
+.card p { font-size: 13.5px; color: #605e5c; }
+.card ul { list-style: none; padding: 0; margin-top: 10px; }
+.card ul li { font-size: 13px; color: #605e5c; padding: 3px 0; display: flex; align-items: flex-start; gap: 7px; }
+.card ul li::before { content: "\2713"; color: #107c10; font-weight: 700; flex-shrink: 0; }
+
+/* TAGS */
+.tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; margin-top: 11px; }
+.tb { background: #c7e0f4; color: #004578; }
+.tp { background: #e8d5f7; color: #4b0082; }
+.tg { background: #d3f1d3; color: #0b5a0b; }
+.to { background: #fce8df; color: #8e2a00; }
+.tt { background: #d0f0ec; color: #005048; }
+.new-b { display: inline-block; background: #e81123; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 8px; text-transform: uppercase; vertical-align: middle; margin-left: 5px; }
+.prev-b { display: inline-block; background: #d83b01; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 8px; text-transform: uppercase; vertical-align: middle; margin-left: 5px; }
+
+/* TIMELINE */
+.tl { position: relative; padding-left: 28px; }
+.tl::before { content: ''; position: absolute; left: 8px; top: 10px; bottom: 10px; width: 2px; background: #c7e0f4; border-radius: 2px; }
+.tl-item { position: relative; margin-bottom: 24px; }
+.tl-item::before { content: ''; position: absolute; left: -24px; top: 5px; width: 13px; height: 13px; border-radius: 50%; background: #0078d4; border: 3px solid #fff; box-shadow: 0 0 0 2px #0078d4; }
+.tl-date { font-size: 12px; color: #888; margin-bottom: 3px; }
+.tl-item h4 { font-size: 14px; font-weight: 700; color: #0078d4; margin-bottom: 4px; }
+.tl-item p { font-size: 13px; color: #605e5c; }
+
+/* PRINCIPLES */
+.pc { background: #fff; border: 1px solid #edebe9; border-radius: 12px; padding: 20px 16px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.pc .pi { font-size: 30px; margin-bottom: 8px; }
+.pc h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.pc p { font-size: 12px; color: #605e5c; }
+
+/* STAT CARDS */
+.sc { background: #fff; border: 1px solid #edebe9; border-radius: 12px; padding: 18px 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.sv { font-size: 32px; font-weight: 800; line-height: 1; margin-bottom: 5px; }
+.sl { font-size: 12.5px; color: #605e5c; }
+.ss { font-size: 11px; color: #aaa; margin-top: 5px; }
+
+/* TABLE */
+.tw { overflow-x: auto; border-radius: 12px; border: 1px solid #edebe9; box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+thead tr { background: #0078d4; }
+th { color: #fff; font-size: 13px; font-weight: 600; padding: 12px 15px; text-align: left; }
+td { font-size: 13px; padding: 11px 15px; border-bottom: 1px solid #edebe9; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #f3f2f1; }
+.price { font-weight: 700; color: #0078d4; }
+
+/* ARCH */
+.arch-box { background: #fff; border: 1px solid #edebe9; border-radius: 12px; padding: 28px; box-shadow: 0 2px 10px rgba(0,0,0,0.07); overflow-x: auto; }
+.arch-box h3 { font-size: 17px; font-weight: 700; margin-bottom: 5px; }
+.arch-box .sub { font-size: 13px; color: #605e5c; margin-bottom: 24px; }
+.layers { display: flex; flex-direction: column; gap: 8px; }
+.layer { border-radius: 10px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.layer-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; min-width: 160px; flex-shrink: 0; }
+.layer-pills { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+.pill { background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; padding: 5px 12px; font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; }
+.layer-arrow { text-align: center; font-size: 16px; color: #ccc; line-height: 1; padding: 2px 0; }
+
+/* BAR CHART */
+.chart-wrap { background: #fff; border: 1px solid #edebe9; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.chart-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.chart-sub { font-size: 13px; color: #888; margin-bottom: 20px; }
+.bar-group { display: flex; align-items: flex-end; gap: 40px; height: 200px; padding-bottom: 0; position: relative; border-bottom: 2px solid #edebe9; justify-content: center; margin-bottom: 12px; }
+.bar-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bar { background: linear-gradient(180deg, #0078d4 0%, #005a9e 100%); border-radius: 6px 6px 0 0; width: 80px; position: relative; }
+.bar-val { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 700; color: #0078d4; white-space: nowrap; }
+.bar-lbl { font-size: 13px; color: #666; font-weight: 600; margin-top: 8px; }
+.growth-lbl { font-size: 11px; color: #107c10; font-weight: 700; }
+
+/* FOOTER */
+.footer { background: #201f1e; color: rgba(255,255,255,0.65); padding: 28px 48px; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer strong { color: #fff; }
+
+@media (max-width: 760px) {
+  .hero { padding: 36px 20px 28px; }
+  .hero h1 { font-size: 26px; }
+  .hero-updated { display: none; }
+  .wrap { padding: 0 20px 60px; }
+  .topnav { padding: 0 12px; }
+  .footer { padding: 20px; flex-direction: column; }
+  .layer-label { min-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+<div class="hero-pattern"></div>
+<div class="hero-updated">Updated: April 2026</div>
+<div class="badge">&#9642; Microsoft AI</div>
+<h1>Microsoft <span>Comprehensive AI</span> Overview</h1>
+<p class="hero-sub">From no-code Copilot to low-code Copilot Studio and pro-code Microsoft Foundry &mdash; the complete AI ecosystem covering strategy, security, governance, and responsible AI.</p>
+<div class="kpi-row">
+<div class="kpi"><div class="v">218M</div><div class="l">Copilot users (2025)</div></div>
+<div class="kpi"><div class="v">60%+</div><div class="l">Fortune 500 adoption</div></div>
+<div class="kpi"><div class="v">$99</div><div class="l">E7 Frontier / user / mo</div></div>
+<div class="kpi"><div class="v">11K+</div><div class="l">Models in Foundry</div></div>
+<div class="kpi"><div class="v">550%</div><div class="l">Faster phishing triage</div></div>
+<div class="kpi"><div class="v">$80B</div><div class="l">AI infra investment</div></div>
+</div>
+</div>
+
+<!-- NAV -->
+<nav class="topnav">
+<a href="#strategy">AI Strategy</a>
+<a href="#arch">Architecture</a>
+<a href="#nocode">No-Code Copilot</a>
+<a href="#lowcode">Copilot Studio</a>
+<a href="#procode">MS Foundry</a>
+<a href="#security">AI Security</a>
+<a href="#rai">Responsible AI</a>
+<a href="#governance">Governance</a>
+<a href="#pricing">Licensing</a>
+<a href="#stats">Key Stats</a>
+</nav>
+
+<div class="wrap">
+
+<!-- STRATEGY -->
+<div class="sec" id="strategy">
+<div class="sec-head">
+<div class="sec-icon" style="background:#e3f2fd;">&#9881;</div>
+<div>
+<h2>Microsoft AI Strategy</h2>
+<p>From AI assistant to autonomous agent &mdash; the three-wave journey toward frontier transformation, built on intelligence + trust.</p>
+</div>
+</div>
+
+<div class="g2 mb">
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e3f2fd;">&#128202;</div><h3>The Three-Wave Evolution</h3></div>
+<div class="tl">
+<div class="tl-item">
+<div class="tl-date">2023 &mdash; Wave 1</div>
+<h4>AI Assistant</h4>
+<p>Copilot launched in Word, Excel, PowerPoint, Outlook, and Teams. Single-turn prompts, content drafting, and meeting summaries across M365 apps.</p>
+</div>
+<div class="tl-item">
+<div class="tl-date">2024&#8211;2025 &mdash; Wave 2</div>
+<h4>AI Ecosystem Expansion</h4>
+<p>Copilot Studio, first-party Researcher and Analyst agents, Agent Builder, multi-model support (GPT-4o + others), and M365 Copilot seat minimum dropped to just 1 user.</p>
+</div>
+<div class="tl-item">
+<div class="tl-date">March 2026 &mdash; Wave 3 <span class="new-b">New</span></div>
+<h4>Agentic Execution</h4>
+<p>Copilot Cowork (Claude-powered long-running tasks), Agent 365 control plane, Work IQ intelligence layer, multi-model routing, and M365 E7 Frontier Suite at $99/user/month.</p>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="ch"><div class="ci" style="background:#f3e5f5;">&#9729;</div><h3>MAI &mdash; Microsoft's Own AI Models</h3></div>
+<p style="margin-bottom:12px;">Released April 2026, built by Mustafa Suleyman's Microsoft AI Superintelligence team. Microsoft's first proprietary production AI models.</p>
+<ul>
+<li><strong>MAI-Transcribe-1</strong> &mdash; Lowest word error rate across 25 languages (avg 3.8%), 2.5x faster than Azure Fast Transcription. Built by a team of just 10 people.</li>
+<li><strong>MAI-Voice-1</strong> &mdash; Generates 60 seconds of audio in under 1 second with custom voice cloning support.</li>
+<li><strong>MAI-Image-2</strong> &mdash; Ranked #3 on Arena.ai text-to-image leaderboard. Rolling out in Bing and PowerPoint Designer.</li>
+</ul>
+<span class="tag tp">Available in Microsoft Foundry and MAI Playground</span>
+</div>
+</div>
+
+<div class="g3">
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e8f5e9;">&#128161;</div><h3>Intelligence + Trust</h3></div>
+<p><strong>Intelligence</strong> ensures AI is contextual, relevant, and grounded in your organization's data. <strong>Trust</strong> ensures it operates safely, securely, and responsibly at enterprise scale. These twin pillars underpin every Copilot and Foundry product decision in 2026.</p>
+<span class="tag tg">Frontier Transformation vision</span>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#fff3e0;">&#127795;</div><h3>Multi-Model Strategy</h3></div>
+<p>Microsoft hosts the best innovation from across the AI industry &mdash; OpenAI GPT-4o, Anthropic Claude (powering Cowork), Meta Llama, Mistral, Cohere, NVIDIA, and Microsoft's own MAI models. Copilot routes to the best model per task regardless of who built it.</p>
+<span class="tag to">Not limited to one model brand</span>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e0f7fa;">&#127760;</div><h3>$80B Infrastructure Investment</h3></div>
+<p>Microsoft committed $80 billion in AI-enabled data centre infrastructure in FY2025, over half in the US. This powers Azure AI, Microsoft Foundry, and all Copilot services with 99.9%+ SLA guarantees at global scale.</p>
+<span class="tag tt">Azure Global Scale</span>
+</div>
+</div>
+</div>
+
+<!-- ARCHITECTURE -->
+<div class="sec" id="arch">
+<div class="sec-head">
+<div class="sec-icon" style="background:#e8eaf6;">&#127963;</div>
+<div>
+<h2>Microsoft AI Architecture</h2>
+<p>A six-layer platform stack from cloud infrastructure to user-facing experiences, unified by security and governance at every layer.</p>
+</div>
+</div>
+
+<div class="arch-box">
+<h3>Microsoft AI Platform Stack</h3>
+<p class="sub">Modular, interoperable layers from infrastructure to experience &mdash; all governed by security and responsible AI controls.</p>
+<div class="layers">
+
+<div class="layer" style="background:linear-gradient(90deg,#0078d4,#106ebe);">
+<div class="layer-label" style="color:rgba(255,255,255,0.85);">Layer 1 &mdash; Experience (No-Code)</div>
+<div class="layer-pills">
+<div class="pill">Copilot Chat</div>
+<div class="pill">M365 Copilot</div>
+<div class="pill">Copilot Cowork *NEW*</div>
+<div class="pill">Security Copilot</div>
+<div class="pill">GitHub Copilot</div>
+<div class="pill">Bing / Edge</div>
+<div class="pill">Copilot+ PCs</div>
+</div>
+</div>
+
+<div class="layer-arrow">&#8595; Low-Code Layer</div>
+
+<div class="layer" style="background:linear-gradient(90deg,#6b2fad,#8661c5);">
+<div class="layer-label" style="color:rgba(255,255,255,0.85);">Layer 2 &mdash; Low-Code</div>
+<div class="layer-pills">
+<div class="pill">Copilot Studio</div>
+<div class="pill">Power Platform</div>
+<div class="pill">Agent Builder</div>
+<div class="pill">Power Automate</div>
+<div class="pill">800+ Connectors</div>
+</div>
+</div>
+
+<div class="layer-arrow">&#8595; Pro-Code Layer</div>
+
+<div class="layer" style="background:linear-gradient(90deg,#107c10,#1aad1a);">
+<div class="layer-label" style="color:rgba(255,255,255,0.85);">Layer 3 &mdash; Pro-Code (Foundry)</div>
+<div class="layer-pills">
+<div class="pill">Foundry Agent Service</div>
+<div class="pill">Foundry IQ (RAG)</div>
+<div class="pill">Model Router</div>
+<div class="pill">Foundry Local</div>
+<div class="pill">Foundry Control Plane</div>
+<div class="pill">PyRIT</div>
+</div>
+</div>
+
+<div class="layer-arrow">&#8595; AI Models</div>
+
+<div class="layer" style="background:linear-gradient(90deg,#d83b01,#e87028);">
+<div class="layer-label" style="color:rgba(255,255,255,0.85);">Layer 4 &mdash; AI Models (11,000+)</div>
+<div class="layer-pills">
+<div class="pill">OpenAI GPT-4o</div>
+<div class="pill">Anthropic Claude</div>
+<div class="pill">MAI (Microsoft)</div>
+<div class="pill">Meta Llama / Phi</div>
+<div class="pill">Mistral</div>
+<div class="pill">Cohere</div>
+<div class="pill">NVIDIA NIM</div>
+</div>
+</div>
+
+<div class="layer-arrow">&#8595; Azure Infrastructure</div>
+
+<div class="layer" style="background:linear-gradient(90deg,#008272,#00a89a);">
+<div class="layer-label" style="color:rgba(255,255,255,0.85);">Layer 5 &mdash; Azure Infrastructure</div>
+<div class="layer-pills">
+<div class="pill">Azure Cloud</div>
+<div class="pill">Confidential Computing</div>
+<div class="pill">Azure AI Search</div>
+<div class="pill">Microsoft Fabric</div>
+<div class="pill">Cosmos DB</div>
+<div class="pill">Global Data Centres</div>
+</div>
+</div>
+
+<div class="layer-arrow">&#8595; Controls</div>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+<div class="layer" style="background:#201f1e; border-radius:10px;">
+<div style="flex:1;">
+<div style="font-size:11px;font-weight:700;letter-spacing:0.07em;color:rgba(255,255,255,0.7);text-transform:uppercase;margin-bottom:6px;">&#128274; Security</div>
+<div class="layer-pills">
+<div class="pill">Defender</div>
+<div class="pill">Sentinel</div>
+<div class="pill">Entra</div>
+<div class="pill">Intune</div>
+<div class="pill">Zero Trust</div>
+</div>
+</div>
+</div>
+<div class="layer" style="background:#3b3a39; border-radius:10px;">
+<div style="flex:1;">
+<div style="font-size:11px;font-weight:700;letter-spacing:0.07em;color:rgba(255,255,255,0.7);text-transform:uppercase;margin-bottom:6px;">&#9878; Governance &amp; RAI</div>
+<div class="layer-pills">
+<div class="pill">Purview</div>
+<div class="pill">EU AI Act</div>
+<div class="pill">ISO 42001</div>
+<div class="pill">NIST AI RMF</div>
+<div class="pill">Red Team</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- NO-CODE -->
+<div class="sec" id="nocode">
+<div class="sec-head">
+<div class="sec-icon" style="background:#e3f2fd;">&#129302;</div>
+<div>
+<h2>No-Code Copilot Products</h2>
+<p>AI-first experiences embedded into M365 apps, Windows, and the web. The UI for AI &mdash; no technical skills required.</p>
+</div>
+</div>
+
+<div class="g2 mb">
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e3f2fd;">&#128172;</div><h3>Copilot Chat &nbsp;<span class="tag tb" style="margin:0;vertical-align:middle;">Included with M365</span></h3></div>
+<p>AI chat grounded in the web and org data &mdash; free for all M365 subscribers. Available at m365copilot.com, in Teams, Outlook, and Edge.</p>
+<ul>
+<li>Enterprise data protection built-in at no extra cost</li>
+<li>Copilot Pages &mdash; save and share AI-generated content</li>
+<li>Image generation powered by DALL&#8901;E</li>
+<li>Pay-as-you-go agents for teams</li>
+<li>File upload and document analysis</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e8f5e9;">&#11088;</div><h3>Microsoft 365 Copilot &nbsp;<span class="tag tg" style="margin:0;vertical-align:middle;">$30/user/mo</span></h3></div>
+<p>Full Copilot grounded in your organizational data via Microsoft Graph. AI embedded natively across all M365 apps.</p>
+<ul>
+<li>Word: draft, refine, and summarize documents</li>
+<li>Excel: formula help, chart generation, data Q&amp;A</li>
+<li>PowerPoint: create on-brand decks from prompts</li>
+<li>Outlook: draft, summarize, and prioritize email</li>
+<li>Teams: meeting summaries, action items, recaps</li>
+<li>Researcher &amp; Analyst first-party agents included</li>
+<li>Role-based Copilots (Sales, Service, Finance) &mdash; from Oct 2025</li>
+</ul>
+<span class="tag tg">Wave 3: Agentic in-app editing now available</span>
+</div>
+</div>
+
+<div class="g3">
+<div class="card">
+<div class="ch"><div class="ci" style="background:#f3e5f5;">&#9889;</div><h3>Copilot Cowork <span class="prev-b">Preview</span></h3></div>
+<p>Wave 3's centerpiece, announced March 9, 2026. Powered by Anthropic Claude, Cowork executes long-running multi-step tasks across Outlook, Teams, Word, Excel, and SharePoint &mdash; autonomously, with observable progress and full enterprise governance.</p>
+<ul>
+<li>Breaks complex requests into steps automatically</li>
+<li>Runs for minutes or hours without user input</li>
+<li>Work IQ layer provides full organizational context</li>
+<li>Observable, steer-able, and stoppable at any time</li>
+</ul>
+<span class="tag tp">Launched March 9, 2026 via Frontier program</span>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#fce4ec;">&#128274;</div><h3>Security Copilot</h3></div>
+<p>AI-powered security across Defender, Entra, Intune, and Purview. Now included in M365 E5 at no extra cost. 12 built-in Microsoft agents plus 30+ partner agents for phishing triage, identity risk, and compliance.</p>
+<ul>
+<li>550% faster phishing email triage</li>
+<li>204% more Zero Trust policy gaps found</li>
+<li>Auto-generated executive security reports</li>
+</ul>
+<span class="tag to">Included in M365 E5 from Nov 2025</span>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e0f7fa;">&#128187;</div><h3>GitHub Copilot</h3></div>
+<p>AI pair programmer in VS Code, Visual Studio, and JetBrains IDEs. Reduces coding effort by 55% and improves code quality by 39% across a community of 180M+ GitHub developers.</p>
+<ul>
+<li>Multi-model support (GPT-4o, Claude, Gemini)</li>
+<li>AI code review and PR automation</li>
+<li>Org-level knowledge bases (Enterprise tier)</li>
+</ul>
+<span class="tag tt">$10&#8211;$39 /user/month</span>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#fff8e1;">&#128187;</div><h3>Windows Copilot+ PCs</h3></div>
+<p>NPU-powered on-device AI for Copilot+ PC hardware. Recall, Cocreator, and Live Captions run locally without cloud round-trips &mdash; data stays on-device for maximum privacy and speed.</p>
+<span class="tag tb">On-device intelligence, no cloud required</span>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e8f5e9;">&#128269;</div><h3>Bing Copilot &amp; Edge</h3></div>
+<p>Web-grounded AI search and assistance free for anyone. AI-powered answers, image generation, and document analysis in Bing search and the Edge browser sidebar &mdash; no M365 license needed.</p>
+<span class="tag tg">Free tier available for everyone</span>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#fce4ec;">&#127775;</div><h3>Role-Based Copilots</h3></div>
+<p>Sales, Service, and Finance Copilots are now included in M365 Copilot from October 2025 at no extra license cost. Connect CRM and ERP systems and work directly in Outlook, Teams, and Excel.</p>
+<span class="tag to">Included from Oct 2025, no extra license</span>
+</div>
+</div>
+</div>
+
+<!-- COPILOT STUDIO -->
+<div class="sec" id="lowcode">
+<div class="sec-head">
+<div class="sec-icon" style="background:#f3e5f5;">&#127912;</div>
+<div>
+<h2>Low-Code: Microsoft Copilot Studio</h2>
+<p>The evolution of Power Virtual Agents &mdash; an end-to-end low-code platform for building, customizing, and operating AI agents for any enterprise use case.</p>
+</div>
+</div>
+
+<div class="g2 mb">
+<div class="card">
+<div class="ch"><div class="ci" style="background:#f3e5f5;">&#128295;</div><h3>What is Copilot Studio?</h3></div>
+<p style="margin-bottom:11px;">Copilot Studio is the evolution of Power Virtual Agents &mdash; a low-code platform enabling organizations to build and govern AI agents without deep technical expertise. Both citizen developers and IT teams can create, publish, and monitor agents from a single studio experience.</p>
+<ul>
+<li>Drag-and-drop visual topic and flow design</li>
+<li>Generative AI responses grounded in your data (RAG)</li>
+<li>Multi-step orchestration and workflow automation</li>
+<li>Custom GPT plugins and knowledge source connections</li>
+<li>Publish to Teams, M365 Copilot, websites, and custom channels</li>
+<li>Tenant-level governance controls, connector whitelists, audit logs</li>
+</ul>
+<span class="tag tp">Built on Microsoft Power Platform</span>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e8f5e9;">&#128176;</div><h3>Pricing &amp; Licensing</h3></div>
+<p style="margin-bottom:11px;">Consumption-based pricing for external (customer-facing) agent scenarios:</p>
+<ul>
+<li><strong>Pay-as-you-go:</strong> $0.01 per message</li>
+<li><strong>Prepaid:</strong> $200 per 25,000 messages</li>
+<li><strong>Internal (employee-facing) agents:</strong> Free for M365 Copilot licensed users from Sept 2025</li>
+<li>All Copilot Studio tools (agent flows, AI tools, deep reasoning) included in M365 Copilot license</li>
+<li>Power Platform has 56M+ monthly active users</li>
+<li>Recognized Forrester leader in low-code platforms</li>
+</ul>
+<span class="tag tg">Free internal agent use for M365 Copilot licensees</span>
+</div>
+</div>
+
+<div class="g3">
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e3f2fd;">&#128268;</div><h3>Integrations</h3></div>
+<ul>
+<li>Microsoft 365 (Teams, Outlook, SharePoint)</li>
+<li>Azure OpenAI and Azure AI Search</li>
+<li>Dynamics 365 (CRM and ERP)</li>
+<li>Power Automate workflow orchestration</li>
+<li>800+ connectors via Power Platform</li>
+<li>SAP, Salesforce, ServiceNow, Zendesk</li>
+</ul>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#fff3e0;">&#129302;</div><h3>Top Use Cases</h3></div>
+<ul>
+<li>HR self-service (leave, policies, onboarding)</li>
+<li>IT helpdesk and ticket automation</li>
+<li>Customer service chatbots</li>
+<li>Sales and CRM assistants</li>
+<li>Policy and compliance Q&amp;A bots</li>
+<li>Finance and procurement workflows</li>
+</ul>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e0f7fa;">&#128202;</div><h3>Governance Controls</h3></div>
+<ul>
+<li>Near-real-time monitoring hooks for security teams</li>
+<li>Connector whitelists and tenant-level controls</li>
+<li>Role-based access and audit logging</li>
+<li>Copilot Credit packs or PAYGO billing options</li>
+<li>Admin centre dashboards and usage analytics</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- MICROSOFT FOUNDRY -->
+<div class="sec" id="procode">
+<div class="sec-head">
+<div class="sec-icon" style="background:#e8f5e9;">&#128736;</div>
+<div>
+<h2>Pro-Code: Microsoft Foundry</h2>
+<p>Formerly Azure AI Foundry &mdash; rebranded at Ignite 2025 as Microsoft Foundry. The unified pro-code platform for building, deploying, and governing AI at enterprise scale.</p>
+</div>
+</div>
+
+<div class="g2 mb">
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e8f5e9;">&#127981;</div><h3>What is Microsoft Foundry?</h3></div>
+<p style="margin-bottom:11px;">Microsoft Foundry is the complete AI developer platform covering the full lifecycle &mdash; model selection, fine-tuning, evaluation, deployment, observability, and governance &mdash; with Python and C# SDKs, VS Code extensions, and GitHub/Azure DevOps CI/CD integration.</p>
+<ul>
+<li>Access to 11,000+ models in the model catalog</li>
+<li>Python SDK (azure-ai-projects) and C# support</li>
+<li>VS Code with Azure AI extensions built-in</li>
+<li>Managed deployment and auto-scaling</li>
+<li>GitHub and Azure DevOps CI/CD integration</li>
+<li>Model evaluation, benchmarking, and leaderboards</li>
+</ul>
+<span class="tag tg">Renamed from Azure AI Foundry at Ignite 2025</span>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#f3e5f5;">&#129302;</div><h3>Foundry Agent Service</h3></div>
+<p style="margin-bottom:11px;">Launched May 2025. Enterprise-grade managed agent hosting with multi-agent orchestration:</p>
+<ul>
+<li><strong>Hosted Agents</strong> &mdash; no server provisioning, fully managed</li>
+<li><strong>Multi-agent orchestration</strong> &mdash; agents coordinate complex workflows</li>
+<li><strong>Built-in memory</strong> &mdash; context persists across user sessions</li>
+<li><strong>One-click publish</strong> to Microsoft 365 and Agent 365</li>
+<li><strong>Agent tracing</strong> &mdash; real-time decision flow visibility for debugging</li>
+<li>GDPR and HIPAA compliant by design</li>
+</ul>
+</div>
+</div>
+
+<div class="g3">
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e3f2fd;">&#129504;</div><h3>Foundry IQ</h3></div>
+<p>Reimagines RAG as a dynamic reasoning process. Achieves <strong>40% better relevance</strong> vs. traditional RAG. Simplifies orchestration and improves the quality of grounded AI responses. Currently in public preview.</p>
+<span class="tag tb">40% better relevance vs. traditional RAG</span>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#fff3e0;">&#128256;</div><h3>Model Router</h3></div>
+<p>Generally available in Microsoft Foundry. Automatically selects the best model per task, balancing speed, quality, and cost across OpenAI GPT, Claude, MAI models, and open-source alternatives. In public preview within the Agent Service.</p>
+<span class="tag to">GA in Foundry / Preview in Agent Service</span>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e0f7fa;">&#127968;</div><h3>Foundry Local</h3></div>
+<p>Run AI models locally on-device for edge and privacy-sensitive scenarios. Currently in private preview on Android. Keeps sensitive workloads fully on-premises or on-device without cloud round-trips.</p>
+<span class="tag tt">Private Preview on Android</span>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#fce4ec;">&#128202;</div><h3>Foundry Control Plane</h3></div>
+<p>Public preview. Centralizes identity, policy, observability, and security signals in a single developer portal. GitHub Advanced Security and Microsoft Defender integrations provide full application lifecycle security coverage.</p>
+<span class="tag to">Public Preview</span>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e8f5e9;">&#128218;</div><h3>Model Catalog</h3></div>
+<p>Over 11,000 models from OpenAI, Anthropic, Meta, Mistral, Cohere, NVIDIA, and Microsoft. Includes fine-tuning pipelines, evaluation tools, model comparison, and leaderboards to choose the right model for each workload.</p>
+<span class="tag tg">11,000+ models available</span>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#fff8e1;">&#128295;</div><h3>Foundry Tools &amp; PyRIT</h3></div>
+<p>PyRIT (Python Risk Identification Toolkit) is now integrated into Microsoft Foundry for automated red-teaming of AI systems. Third-party integration with InspectAI and Vivaria available. MCP protocol supported for tool orchestration.</p>
+<span class="tag tb">Open-source AI red-teaming toolkit</span>
+</div>
+</div>
+</div>
+
+<!-- AI SECURITY -->
+<div class="sec" id="security">
+<div class="sec-head">
+<div class="sec-icon" style="background:#fce4ec;">&#128274;</div>
+<div>
+<h2>AI Security</h2>
+<p>Security Copilot &mdash; agentic AI defense across Microsoft Defender, Entra, Intune, Purview, and Sentinel. Included in M365 E5 since November 2025.</p>
+</div>
+</div>
+
+<div class="g2 mb">
+<div class="card">
+<div class="ch"><div class="ci" style="background:#fce4ec;">&#128737;</div><h3>Security Copilot &mdash; Included in M365 E5</h3></div>
+<p style="margin-bottom:11px;">400 Security Compute Units (SCUs) per month per 1,000 users (up to 10,000 SCUs/month):</p>
+<ul>
+<li><strong>Microsoft Defender</strong> &mdash; incident analysis, attack path mapping, automated response</li>
+<li><strong>Microsoft Entra</strong> &mdash; identity risk scoring, anomaly detection, Conditional Access guidance</li>
+<li><strong>Microsoft Intune</strong> &mdash; natural-language policy creation, posture checks, auto-remediation</li>
+<li><strong>Microsoft Purview</strong> &mdash; data classification, compliance, DSR automation, DLP</li>
+<li><strong>Microsoft Sentinel</strong> &mdash; SIEM with AI-powered threat correlation and investigation</li>
+<li>12 built-in Microsoft agents + 30+ partner-built agents</li>
+</ul>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e8f5e9;">&#9889;</div><h3>Security Copilot Measurable Impact</h3></div>
+<div class="g2" style="margin-bottom:14px;">
+<div class="sc">
+<div class="sv" style="color:#e81123;">550%</div>
+<div class="sl">Faster phishing email triage (Phishing Triage Agent)</div>
+</div>
+<div class="sc">
+<div class="sv" style="color:#0078d4;">204%</div>
+<div class="sl">More Zero Trust policy gaps found (CA Optimization Agent)</div>
+</div>
+</div>
+<ul>
+<li>Natural-language threat hunting &mdash; no KQL expertise required</li>
+<li>Executive-ready security reports generated automatically</li>
+<li>Identity risk scored in seconds instead of hours</li>
+<li>Security posture improvements tracked continuously over time</li>
+</ul>
+</div>
+</div>
+
+<div class="g3">
+<div class="card">
+<div class="ch"><div class="ci" style="background:#fce4ec;">&#127919;</div><h3>Phishing Triage Agent</h3></div>
+<p>Automatically analyzes user-reported phishing emails, cross-references global threat intelligence, and inspects URLs and attachments. Learns from analyst feedback continuously, reducing false positives and saving SOC analyst hours every day.</p>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e3f2fd;">&#128273;</div><h3>Conditional Access Agent</h3></div>
+<p>Proactively identifies missing Zero Trust policies across your tenant. Found 204% more policy gaps than manual review in early deployments &mdash; hardening identity security posture without lengthy manual audit processes.</p>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e8f5e9;">&#128196;</div><h3>Purview Compliance Agents</h3></div>
+<p>AI agents for Data Loss Prevention, Insider Risk Management, and privacy compliance. Classify documents, automate DSR responses, and enforce policies with AI-guided workflows across your entire M365 environment.</p>
+</div>
+</div>
+</div>
+
+<!-- RESPONSIBLE AI -->
+<div class="sec" id="rai">
+<div class="sec-head">
+<div class="sec-icon" style="background:#e0f7fa;">&#9878;</div>
+<div>
+<h2>Responsible AI</h2>
+<p>Microsoft's six foundational principles, operationalized through the NIST AI Risk Management Framework and a decade of responsible AI investment &mdash; codified in the 2025 RAI Transparency Report.</p>
+</div>
+</div>
+
+<div class="g6 mb">
+<div class="pc">
+<div class="pi">&#9878;</div>
+<h4>Fairness</h4>
+<p>AI systems treat all people equitably and avoid discriminatory outcomes across demographic groups.</p>
+</div>
+<div class="pc">
+<div class="pi">&#128737;</div>
+<h4>Reliability &amp; Safety</h4>
+<p>AI performs reliably and safely under expected and unexpected conditions with human oversight.</p>
+</div>
+<div class="pc">
+<div class="pi">&#128274;</div>
+<h4>Privacy &amp; Security</h4>
+<p>AI systems respect privacy and protect data with security built in by design at every layer.</p>
+</div>
+<div class="pc">
+<div class="pi">&#127758;</div>
+<h4>Inclusiveness</h4>
+<p>AI empowers all people, including those with disabilities and underrepresented communities globally.</p>
+</div>
+<div class="pc">
+<div class="pi">&#128269;</div>
+<h4>Transparency</h4>
+<p>Microsoft explains AI capabilities, limitations, and how AI-generated content is produced to users.</p>
+</div>
+<div class="pc">
+<div class="pi">&#128203;</div>
+<h4>Accountability</h4>
+<p>People maintain meaningful control. Microsoft maintains human oversight at every level of AI systems.</p>
+</div>
+</div>
+
+<div class="g2">
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e0f7fa;">&#128505;</div><h3>NIST AI Risk Management Framework</h3></div>
+<p style="margin-bottom:11px;">Microsoft's responsible AI program follows the NIST Govern-Map-Measure-Manage loop:</p>
+<ul>
+<li><strong>Govern</strong> &mdash; Responsible AI Standard, Frontier Governance Framework, Board-level oversight</li>
+<li><strong>Map</strong> &mdash; AI Red Team (AIRT) ran 67 operations in 2025 across all flagship models and Phi releases</li>
+<li><strong>Measure</strong> &mdash; Automated evaluation pipeline, adversarial multi-turn conversation simulation, policy-aligned metrics</li>
+<li><strong>Manage</strong> &mdash; Defence-in-depth mitigations, Azure AI Content Safety, Deployment Safety Reviews</li>
+<li>ISO/IEC 42001 AI management system certification achieved in 2025</li>
+</ul>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#fce4ec;">&#128308;</div><h3>AI Red Team &amp; PyRIT Results (2025)</h3></div>
+<p style="margin-bottom:11px;">Microsoft's AI Red Team (AIRT) proactively tests every major model and product release:</p>
+<ul>
+<li>67 red-team operations in 2025 &mdash; every flagship Azure OpenAI model and all Phi releases covered</li>
+<li>Added image-to-image, video, and audio adversarial testing modalities in 2025</li>
+<li>PyRIT (Python Risk Identification Toolkit) &mdash; open source, now integrated into Microsoft Foundry for customers</li>
+<li>Third-party tool integration: InspectAI, Vivaria</li>
+<li><strong>Phi 3 models:</strong> achieved 75% reduction in harmful content generation</li>
+<li>ISO/IEC 42001 AI management system certification achieved</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- GOVERNANCE -->
+<div class="sec" id="governance">
+<div class="sec-head">
+<div class="sec-icon" style="background:#e8eaf6;">&#128220;</div>
+<div>
+<h2>AI Governance &amp; Compliance</h2>
+<p>Enterprise-grade controls spanning data sovereignty, regulatory compliance, and AI-specific governance across the full Microsoft portfolio.</p>
+</div>
+</div>
+
+<div class="g3 mb">
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e8eaf6;">&#127963;</div><h3>Regulatory Compliance</h3></div>
+<ul>
+<li>EU AI Act &mdash; prohibited practices and GPAI model obligations</li>
+<li>GDPR &mdash; DSR automation and data classification</li>
+<li>HIPAA &mdash; healthcare AI safeguards and BAAs</li>
+<li>ISO/IEC 42001 &mdash; AI management certification achieved</li>
+<li>SOC 2, FedRAMP, CCPA readiness</li>
+<li>Customer copyright commitment for Copilot outputs</li>
+</ul>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e3f2fd;">&#128273;</div><h3>Microsoft Purview for AI</h3></div>
+<ul>
+<li>AI activity audit logs across all Copilot interactions</li>
+<li>Data classification and sensitivity labeling</li>
+<li>Sensitivity labels applied automatically to Copilot outputs</li>
+<li>eDiscovery for AI-generated content</li>
+<li>Communication compliance monitoring for AI interactions</li>
+<li>AI usage analytics and governance reporting dashboards</li>
+</ul>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#e8f5e9;">&#127917;</div><h3>Agent 365 Control Plane <span class="new-b">GA</span></h3></div>
+<p style="margin-bottom:10px;">Generally available from March 2026. Centralized enterprise-wide agent governance:</p>
+<ul>
+<li>Deploy, configure, and monitor all agents centrally</li>
+<li>Usage analytics and granular cost controls</li>
+<li>Admin policies and permission management</li>
+<li>Agent access tied to Entra ID and Conditional Access</li>
+</ul>
+<span class="tag tg">$15/user/mo standalone &bull; Included in E7</span>
+</div>
+</div>
+
+<div class="g2">
+<div class="card">
+<div class="ch"><div class="ci" style="background:#fff3e0;">&#128274;</div><h3>Copilot Data Protection Principles</h3></div>
+<ul>
+<li>Prompts and responses are NOT used to train foundation models</li>
+<li>Data stays within your Microsoft 365 tenant boundary</li>
+<li>Microsoft Graph access strictly respects existing user permissions</li>
+<li>Copilot only surfaces content the user already has access to</li>
+<li>Enterprise data protection on all Copilot Chat interactions</li>
+<li>Web search queries are transparent &mdash; users can see what Copilot searched</li>
+</ul>
+</div>
+<div class="card">
+<div class="ch"><div class="ci" style="background:#fce4ec;">&#128202;</div><h3>Governance Market Signals</h3></div>
+<ul>
+<li><strong>30%+</strong> of organizations cite lack of governance as their top AI adoption barrier (IDC/Microsoft)</li>
+<li><strong>75%+</strong> of responsible AI tool users report improvements in data privacy and brand trust</li>
+<li>Security/compliance buyer intent up <strong>+8%</strong> vs. prior 90-day period</li>
+<li>Automation and productivity buyer intent up <strong>+10.7%</strong></li>
+<li>Microsoft positioned as governance leader at Ignite 2025</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- LICENSING -->
+<div class="sec" id="pricing">
+<div class="sec-head">
+<div class="sec-icon" style="background:#fff8e1;">&#128179;</div>
+<div>
+<h2>Licensing &amp; Pricing</h2>
+<p>From free Copilot Chat to the $99/user/month E7 Frontier Suite &mdash; Microsoft's AI licensing for every organizational need.</p>
+</div>
+</div>
+
+<div class="tw">
+<table>
+<thead><tr><th>Product / SKU</th><th>Pricing</th><th>Key Inclusions</th><th>Target</th></tr></thead>
+<tbody>
+<tr><td><strong>Copilot Chat</strong></td><td class="price">Included with M365</td><td>Web-grounded AI chat, enterprise data protection, image generation, pay-as-you-go agents</td><td>All M365 subscribers</td></tr>
+<tr><td><strong>Microsoft 365 Copilot</strong></td><td class="price">$30 /user/mo</td><td>Org-grounded AI across all M365 apps, Researcher and Analyst agents, role-based Copilots (Sales/Service/Finance), Copilot Studio internal agents included</td><td>Enterprise / EDU from 1 seat</td></tr>
+<tr><td><strong>Copilot Pro</strong></td><td class="price">$20 /user/mo</td><td>Consumers with M365 Personal or Family; extensive AI credits; Researcher and Analyst (25 tasks/mo)</td><td>Consumers and SMB power users</td></tr>
+<tr><td><strong>GitHub Copilot Individual</strong></td><td class="price">$10 /user/mo</td><td>Code completion, IDE chat, multi-model support (GPT-4o, Claude, Gemini)</td><td>Individual developers</td></tr>
+<tr><td><strong>GitHub Copilot Enterprise</strong></td><td class="price">$39 /user/mo</td><td>All Individual features plus AI code review, PR automation, org-level knowledge bases, custom fine-tuned models</td><td>Enterprise dev teams</td></tr>
+<tr><td><strong>Copilot Studio (external)</strong></td><td class="price">$0.01/msg or $200/25K msgs</td><td>Pay-as-you-go agent workflows for customer-facing scenarios; internal agents free for M365 Copilot licensees</td><td>Orgs building external-facing agents</td></tr>
+<tr><td><strong>Security Copilot</strong></td><td class="price">Included in M365 E5</td><td>400 SCUs/month per 1,000 users; agents across Defender, Entra, Intune, Purview, and Sentinel</td><td>M365 E5 customers</td></tr>
+<tr><td><strong>Agent 365</strong></td><td class="price">$15 /user/mo standalone</td><td>Enterprise agent control plane, centralized management, governance, observability, cost controls</td><td>Enterprise standalone</td></tr>
+<tr><td><strong>Microsoft 365 E7 "Frontier Suite" &#127381;</strong></td><td class="price">$99 /user/mo</td><td>M365 E5 + M365 Copilot ($30) + Agent 365 ($15) + Microsoft Entra Suite + Copilot Cowork access. Saves ~$18/user/mo vs. buying components separately at $117.</td><td>Enterprise from May 1, 2026</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- KEY STATS -->
+<div class="sec" id="stats">
+<div class="sec-head">
+<div class="sec-icon" style="background:#e8f5e9;">&#128202;</div>
+<div>
+<h2>Key Statistics &amp; Impact</h2>
+<p>Data from Microsoft research, IDC surveys, GitHub, and third-party analysis &mdash; April 2026.</p>
+</div>
+</div>
+
+<div class="g4 mb">
+<div class="sc"><div class="sv" style="color:#0078d4;">218M</div><div class="sl">Copilot users worldwide in 2025</div><div class="ss">Business of Apps, Jan 2026</div></div>
+<div class="sc"><div class="sv" style="color:#6b2fad;">60%+</div><div class="sl">Fortune 500 companies using Copilot</div><div class="ss">Microsoft, early 2024</div></div>
+<div class="sc"><div class="sv" style="color:#107c10;">77%</div><div class="sl">Enterprise users reporting productivity gains</div><div class="ss">Microsoft research</div></div>
+<div class="sc"><div class="sv" style="color:#d83b01;">55%</div><div class="sl">Reduction in coding effort (GitHub Copilot)</div><div class="ss">GitHub research</div></div>
+<div class="sc"><div class="sv" style="color:#008272;">4hrs</div><div class="sl">Saved per week for power users</div><div class="ss">Microsoft 2025</div></div>
+<div class="sc"><div class="sv" style="color:#e81123;">19%</div><div class="sl">Reduction in burnout among users</div><div class="ss">Microsoft research</div></div>
+<div class="sc"><div class="sv" style="color:#0078d4;">29%</div><div class="sl">Productivity lift in document collaboration</div><div class="ss">Microsoft research</div></div>
+<div class="sc"><div class="sv" style="color:#6b2fad;">39%</div><div class="sl">Code quality improvement (GitHub Copilot)</div><div class="ss">GitHub research</div></div>
+<div class="sc"><div class="sv" style="color:#107c10;">56M</div><div class="sl">Power Platform monthly active users</div><div class="ss">Microsoft 2025</div></div>
+<div class="sc"><div class="sv" style="color:#d83b01;">$80B</div><div class="sl">AI infrastructure investment FY2025</div><div class="ss">Microsoft announcement</div></div>
+<div class="sc"><div class="sv" style="color:#008272;">67</div><div class="sl">AI Red Team operations conducted in 2025</div><div class="ss">Microsoft RAI Report 2025</div></div>
+<div class="sc"><div class="sv" style="color:#e81123;">75%</div><div class="sl">Reduction in harmful content (Phi 3 models)</div><div class="ss">Microsoft RAI Report 2025</div></div>
+</div>
+
+<div class="chart-wrap">
+<div class="chart-title">Copilot User Growth &mdash; 2023 to 2025</div>
+<div class="chart-sub">Worldwide Copilot users in millions &bull; Source: Business of Apps / Company Data</div>
+<div class="bar-group">
+<div class="bar-item">
+<div class="bar" style="height:28px;"><div class="bar-val">28M</div></div>
+<div class="bar-lbl">2023</div>
+</div>
+<div class="bar-item">
+<div class="bar" style="height:105px;"><div class="bar-val">115M</div></div>
+<div class="bar-lbl">2024</div>
+<div class="growth-lbl">+311% YoY</div>
+</div>
+<div class="bar-item">
+<div class="bar" style="height:198px;"><div class="bar-val">218M</div></div>
+<div class="bar-lbl">2025</div>
+<div class="growth-lbl">+90% YoY</div>
+</div>
+</div>
+</div>
+
+</div><!-- end stats -->
+
+</div><!-- /wrap -->
+
+<div class="footer">
+<div>
+<strong>Microsoft Comprehensive AI Overview</strong> &mdash; Prepared for Myra Ma, MS Regional Sales Pte Ltd<br>
+Last updated: <strong>April 2026</strong> &bull; Sources: Microsoft 365 Blog, Microsoft Ignite 2025, Microsoft AI Blog (March 9, 2026), Business of Apps, IDC, GitHub Research
+</div>
+<div style="font-size:11.5px;opacity:0.5;">
+Pricing subject to change. Contact your Microsoft account team for current commercial terms.
+</div>
+</div>
+
+</body>
+</html>
